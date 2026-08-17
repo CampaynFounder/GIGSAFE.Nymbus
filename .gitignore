@@ -3,5 +3,7 @@ node_modules/
 *.log
 .env
 .env.*
+.dev.vars
 dist/
 build/
+.wrangler/

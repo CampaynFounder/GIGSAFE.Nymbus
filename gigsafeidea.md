@@ -1,0 +1,29 @@
+# GIGSAFE — Credit Union Channel Viability Memo
+
+## The opportunity
+Gig work has become mainstream enough that <cite index="8-1">a 2026 industry survey found 58% of gig-economy workers seek emergency loans at least once every quarter, with inconsistent income cited by 73% of respondents as the reason traditional loans stay out of reach</cite>. At the same time, <cite index="8-1">the gig economy is estimated to have contributed over $455 billion to the U.S. economy in 2025, with 36% of the American workforce engaged in freelance or contract work</cite>. That combination — a large, growing population with a real financial pain point that traditional underwriting handles badly — is exactly the setup credit unions look for in a differentiation play, not a niche.
+
+On the institution side, the timing lines up: <cite index="5-1">industry analysis going into 2026 expects lending economics to be reshaped by embedded finance and B2B models, with financial institutions pushed toward API-first, partnership-driven platforms to stay competitive</cite>. Separately, <cite index="6-1">embedded-finance analysis frames the business-banking relationship as something won or lost at formation — institutions that capture a member's financial workflow early tend to hold the deposits, lending, and loyalty for years, while those that miss the moment struggle to win the member back from an incumbent</cite>. A solo gig vendor setting up their first escrow/deposit workflow is exactly this kind of formation moment.
+
+## Competitive landscape
+No one appears to own "credit-union-embedded escrow for solo gig vendors" specifically — the two adjacent categories are more mature than the specific niche:
+
+- **Gig-worker fintech apps** (direct-to-worker, not FI-embedded): products in this space focus mainly on instant payout and cash-flow smoothing rather than escrow/deposit collection. <cite index="3-1">Nearly 80% of gig workers report having less than $500 in emergency savings, and close to 90% say they'd choose one gig platform over another for instant, no-fee payout</cite> — this is the feature these apps compete on, not deposit collection from the *gig worker's own customers*, which is GIGSAFE's actual mechanic.
+- **BaaS/embedded-banking infrastructure providers** — Unit, Synctera, Treasury Prime, and similar vendors are the plumbing GIGSAFE would eventually sit on top of, not direct competitors. <cite index="10-1">Leading providers in this category include Unit (all-in-one), Stripe Treasury, Treasury Prime (multi-bank), and Synctera (community banks)</cite>, and <cite index="9-1">Synctera specifically positions itself around community-bank and credit-union-scale sponsor relationships</cite> — worth a direct conversation once GIGSAFE needs a real rail (see SPEC.md's flagged rail decision).
+- **Traditional credit union gig-worker offerings** are currently thin — the visible pattern is small FIs offering standard personal loan products with gig-worker marketing language layered on, not a purpose-built escrow feature.
+
+**Read on this:** the gap is real, but it's a gap because the two halves (escrow UX + FI-grade compliance/rails) haven't been combined by anyone building specifically for this niche — not because the market doesn't want it.
+
+## Business model options
+1. **Per-transaction fee**, split between GIGSAFE and the sponsoring FI — cleanest to explain to a credit union, ties revenue directly to usage.
+2. **Platform licensing fee to the FI** (flat or per-member), with the FI keeping the transaction economics — better fits how credit unions prefer to budget technology spend, worse for GIGSAFE's own revenue predictability early on.
+3. **Data/underwriting partnership** — the v2 working-capital angle. GIGSAFE's escrow history becomes a cash-flow signal the credit union uses for gig-worker lending decisions, with GIGSAFE earning a referral or data-licensing fee. This is the most differentiated long-term model but depends on having enough transaction history to be a credible signal — not viable as a v1 pitch.
+
+## Risks worth naming plainly
+- **Sales cycle length.** Credit unions are not fast enough procurement processes for a startup burn rate to assume otherwise — this is a multi-quarter enterprise sale per institution, not a self-serve signup.
+- **Rail dependency.** The real production rail (BaaS/sponsor-bank relationship) is a real integration project, not a config change — see SPEC.md's flagged rail decision. Underestimating this is the most likely way a pilot stalls after the prototype impresses someone.
+- **Vertical fragmentation.** Rideshare, HVAC, and lawn care have different regulatory and trust dynamics (e.g. rideshare already has payment infrastructure via the rideshare platform itself — GIGSAFE's rideshare pitch needs to be clear about where it adds something the rideshare app doesn't already do).
+- **Two-sided adoption within one institution.** Even with FI distribution, both the gig worker *and* their customers need to trust and use GIGSAFE — the FI relationship solves worker acquisition, not customer-side adoption.
+
+## Verdict
+Credible enough to build a pilot pitch around — the timing (2026 CU embedded-finance push) and the underserved population (gig workers' documented borrowing/cash-flow pain) are both real and well-timed. The honest caveat: this is an enterprise/FI sales motion wrapped around a consumer UX problem, which means the prototype's job is to make the FI's decision-maker confident the integration is tractable, not to prove consumer demand — that part is already reasonably well evidenced by the broader embedded-finance-for-gig-workers trend.
